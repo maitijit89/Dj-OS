@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JM Launcher</string>
+    <string name="search_hint">Search apps…</string>
+    <string name="drawer_search_hint">Search all apps</string>
+    <string name="weather_placeholder">72°F · Clear</string>
+    <string name="no_apps_found">No apps found</string>
+    <string name="dock_content_description">Favorite apps dock</string>
+    <string name="app_icon_description">App icon</string>
+    <string name="drawer_handle_description">Swipe up for all apps</string>
+</resources>

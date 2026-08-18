@@ -1,0 +1,19 @@
+cc_binary {
+    name: "vortex_optimizer",
+    srcs: [
+        "vortex_main.cpp",
+        "vortex_cpu.cpp",
+    ],
+    shared_libs: [
+        "liblog",
+        "libcutils",
+        "libutils",
+        "libbase",
+    ],
+    init_rc: ["jmos-vortex.rc"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+}

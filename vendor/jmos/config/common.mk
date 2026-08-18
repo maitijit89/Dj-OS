@@ -1,9 +1,93 @@
 # JM OS Common Configuration
 
+# Set default brand/device properties based on target selection
+ifeq ($(JMOS_BRAND),google)
+    PRODUCT_BRAND := Google
+    PRODUCT_MANUFACTURER := Google
+    PRODUCT_DEVICE := pixel
+    JMOS_MODEL := JM-Vortex-Pixel
+    JMOS_DEVICE_NAME := JM-Vortex-Pixel
+else ifeq ($(JMOS_BRAND),xiaomi)
+    PRODUCT_BRAND := Xiaomi
+    PRODUCT_MANUFACTURER := Xiaomi
+    PRODUCT_DEVICE := xiaomi
+    JMOS_MODEL := JM-Vortex-Mi
+    JMOS_DEVICE_NAME := JM-Vortex-Mi
+else ifeq ($(JMOS_BRAND),oneplus)
+    PRODUCT_BRAND := OnePlus
+    PRODUCT_MANUFACTURER := OnePlus
+    PRODUCT_DEVICE := oneplus
+    JMOS_MODEL := JM-Vortex-OnePlus
+    JMOS_DEVICE_NAME := JM-Vortex-OnePlus
+else ifeq ($(JMOS_BRAND),samsung)
+    PRODUCT_BRAND := Samsung
+    PRODUCT_MANUFACTURER := Samsung
+    PRODUCT_DEVICE := samsung
+    JMOS_MODEL := JM-Vortex-Galaxy
+    JMOS_DEVICE_NAME := JM-Vortex-Galaxy
+else ifeq ($(JMOS_BRAND),motorola)
+    PRODUCT_BRAND := Motorola
+    PRODUCT_MANUFACTURER := Motorola
+    PRODUCT_DEVICE := motorola
+    JMOS_MODEL := JM-Vortex-Moto
+    JMOS_DEVICE_NAME := JM-Vortex-Moto
+else ifeq ($(JMOS_BRAND),realme)
+    PRODUCT_BRAND := Realme
+    PRODUCT_MANUFACTURER := Realme
+    PRODUCT_DEVICE := realme
+    JMOS_MODEL := JM-Vortex-Realme
+    JMOS_DEVICE_NAME := JM-Vortex-Realme
+else ifeq ($(JMOS_BRAND),asus)
+    PRODUCT_BRAND := Asus
+    PRODUCT_MANUFACTURER := Asus
+    PRODUCT_DEVICE := asus
+    JMOS_MODEL := JM-Vortex-ROG
+    JMOS_DEVICE_NAME := JM-Vortex-ROG
+else
+    # Default Generic configuration
+    PRODUCT_BRAND := JM_OS
+    PRODUCT_MANUFACTURER := JM_OS
+    PRODUCT_DEVICE := generic
+    JMOS_MODEL := JM-Vortex-One
+    JMOS_DEVICE_NAME := JM-Vortex-One
+endif
+
+# ROM edition check
+ifeq ($(JMOS_LITE_MODE),true)
+    # Lightweight Android 15 Go-optimization parameters
+    ro.jmos.version=2.0.0-Lite
+    ro.config.low_ram=true
+    ro.jmos.bootsound.enabled=false
+    JMOS_BOOT_AUDIO_VAL=0
+    
+    # Lightweight HWUI rendering configurations to reduce RAM usage
+    JMOS_HWUI_TEXTURE_CACHE_SIZE=24
+    JMOS_HWUI_LAYER_CACHE_SIZE=16
+    JMOS_HWUI_PATH_CACHE_SIZE=8
+    JMOS_HWUI_TEXT_IMAGE_CACHE_WIDTH=1024
+    JMOS_HWUI_TEXT_IMAGE_CACHE_HEIGHT=1024
+    JMOS_SF_WIDE_COLOR=false
+    JMOS_SF_HDR=false
+    JMOS_HYPEROS_FLUIDITY=false
+else
+    # Standard Premium Android 15 parameters
+    ro.jmos.version=2.0.0
+    ro.config.low_ram=false
+    ro.jmos.bootsound.enabled=true
+    JMOS_BOOT_AUDIO_VAL=1
+    
+    # High Performance HWUI rendering configurations
+    JMOS_HWUI_TEXTURE_CACHE_SIZE=72
+    JMOS_HWUI_LAYER_CACHE_SIZE=48
+    JMOS_HWUI_PATH_CACHE_SIZE=32
+    JMOS_HWUI_TEXT_IMAGE_CACHE_WIDTH=2048
+    JMOS_HWUI_TEXT_IMAGE_CACHE_HEIGHT=2048
+    JMOS_SF_WIDE_COLOR=true
+    JMOS_SF_HDR=true
+    JMOS_HYPEROS_FLUIDITY=true
+endif
+
 PRODUCT_NAME := jmos
-PRODUCT_BRAND := JM_OS
-PRODUCT_DEVICE := generic
-PRODUCT_MANUFACTURER := JM_OS
 
 # Inherit from common AOSP product configuration
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64bit.mk)
@@ -11,15 +95,16 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
 # JM OS Specific Properties
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.jmos.version=1.0.0 \
+    ro.jmos.version=$(ro.jmos.version) \
+    ro.jmos.android.version=15 \
     ro.jmos.build.type=official \
     ro.jmos.release=stable \
     ro.config.ringtone=JM_Ringtone.ogg \
     ro.config.notification_sound=JM_Notification.ogg \
     ro.config.alarm_alert=JM_Alarm.ogg \
     ro.jmos.kernel=JM-Vortex-Kernel \
-    ro.config.bootsound=1 \
-    ro.boot.bootsound=1
+    ro.config.bootsound=$(JMOS_BOOT_AUDIO_VAL) \
+    ro.boot.bootsound=$(JMOS_BOOT_AUDIO_VAL)
 
 # Boot Animation & Audio
 PRODUCT_COPY_FILES += \
@@ -32,7 +117,9 @@ PRODUCT_COPY_FILES += \
 
 # App Inclusion
 PRODUCT_PACKAGES += \
-    JM_FileManager
+    JM_FileManager \
+    JM_Launcher \
+    JM_Settings
 
 # Setup Wizard & Support
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -46,7 +133,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.qti.config.zram=true \
     ro.zram.mark_idle_delay_mins=60 \
     ro.zram.first_wb_delay_mins=180 \
-    ro.config.low_ram=false \
+    ro.config.low_ram=$(ro.config.low_ram) \
     ro.lmk.kill_heaviest_task=true \
     ro.lmk.kill_timeout_ms=100
 
@@ -57,16 +144,16 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.composition.type=gpu \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3 \
     ro.surface_flinger.use_color_management=true \
-    ro.surface_flinger.has_wide_color_display=true \
-    ro.surface_flinger.has_HDR_display=true \
-    ro.hwui.texture_cache_size=72 \
-    ro.hwui.layer_cache_size=48 \
+    ro.surface_flinger.has_wide_color_display=$(JMOS_SF_WIDE_COLOR) \
+    ro.surface_flinger.has_HDR_display=$(JMOS_SF_HDR) \
+    ro.hwui.texture_cache_size=$(JMOS_HWUI_TEXTURE_CACHE_SIZE) \
+    ro.hwui.layer_cache_size=$(JMOS_HWUI_LAYER_CACHE_SIZE) \
     ro.hwui.r_buffer_cache_size=8 \
     ro.hwui.gradient_cache_size=1 \
-    ro.hwui.path_cache_size=32 \
-    ro.hwui.text_image_cache_width=2048 \
-    ro.hwui.text_image_cache_height=2048 \
-    ro.jmos.hyperos.fluidity=true
+    ro.hwui.path_cache_size=$(JMOS_HWUI_PATH_CACHE_SIZE) \
+    ro.hwui.text_image_cache_width=$(JMOS_HWUI_TEXT_IMAGE_CACHE_WIDTH) \
+    ro.hwui.text_image_cache_height=$(JMOS_HWUI_TEXT_IMAGE_CACHE_HEIGHT) \
+    ro.jmos.hyperos.fluidity=$(JMOS_HYPEROS_FLUIDITY)
 
 # Privacy & Advanced Features
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -75,6 +162,19 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.reboot.advanced=true \
     persist.sys.privacy_guard=true \
     ro.jmos.privacy.enabled=true
+
+# Android 15 Advanced Integrations
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.wm.debug.predictive_back=1 \
+    pm.dexopt.shared=quicken \
+    ro.backup.archiving.enabled=true \
+    ro.sys.private_space.supported=true
+
+# Device Layout & Geometry Adaptation Profile
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.sys.display.rounded_corner_radius=40 \
+    ro.sys.display.notch_type=punchhole \
+    ro.sys.display.adaptation_enabled=true
 
 # Status Bar & UI Customization
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -91,10 +191,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.jmos.spoofing=true \
     persist.sys.custom_carrier=JM OS \
     ro.jmos.parallel_space=true \
-    ro.product.model=JM-Vortex-One \
-    ro.product.brand=JM \
-    ro.product.manufacturer=JM-OS \
-    ro.jmos.device_name=JM-Vortex-One \
+    ro.product.model=$(JMOS_MODEL) \
+    ro.product.brand=$(PRODUCT_BRAND) \
+    ro.product.manufacturer=$(PRODUCT_MANUFACTURER) \
+    ro.jmos.device_name=$(JMOS_DEVICE_NAME) \
     ro.config.lock_sound=/system/media/audio/ui/Lock.ogg \
     ro.config.unlock_sound=/system/media/audio/ui/Unlock.ogg \
     ro.config.low_battery_sound=/system/media/audio/ui/LowBattery.ogg \
@@ -107,8 +207,7 @@ PRODUCT_COPY_FILES += \
 
 # Performance Init Script
 PRODUCT_COPY_FILES += \
-    vendor/jmos/prebuilt/common/etc/init/jmos-sysinit.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jmos-sysinit.rc \
-    vendor/jmos/prebuilt/common/etc/init/jmos-vortex.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jmos-vortex.rc
+    vendor/jmos/prebuilt/common/etc/init/jmos-sysinit.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/jmos-sysinit.rc
 
 # Fonts
 PRODUCT_COPY_FILES += \

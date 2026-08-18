@@ -1,0 +1,18 @@
+# JM OS Vortex Performance Engine
+on post-fs-data
+    # Performance engine initialization
+    setprop sys.vortex.engine.active 1
+    
+on property:sys.boot_completed=1
+    # Disable aggressive I/O debugging
+    write /proc/sys/vm/laptop_mode 0
+    write /proc/sys/vm/swappiness 100
+    
+    # Start Vortex background optimizer
+    start jmos_vortex_daemon
+
+service jmos_vortex_daemon /system/bin/vortex_optimizer
+    class core
+    user root
+    group root system
+    disabled

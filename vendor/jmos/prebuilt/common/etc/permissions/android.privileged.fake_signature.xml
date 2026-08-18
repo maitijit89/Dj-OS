@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <permissions>
-    <!-- Grant FAKE_PACKAGE_SIGNATURE permission to MicroG core -->
-    <privapp-permissions package="com.google.android.gms">
-        <permission name="android.permission.FAKE_PACKAGE_SIGNATURE"/>
-    </privapp-permissions>
-    <privapp-permissions package="org.microg.nlp">
+    <!-- Signature Spoofing for microG support -->
+    <privapp-permissions package="com.android.vending">
         <permission name="android.permission.FAKE_PACKAGE_SIGNATURE"/>
     </privapp-permissions>
 </permissions>

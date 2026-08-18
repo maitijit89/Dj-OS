@@ -927,3 +927,208 @@ body {
         opacity: 1;
     }
 }
+
+/* ====================================================================
+   BRAND SELECTOR & MODEL STYLING
+   ==================================================================== */
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.brand-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.brand-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-cyber);
+    background: rgba(24, 28, 41, 0.85);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px var(--accent-cyber-glow);
+}
+
+.brand-card.selected {
+    border-color: var(--accent-cyber);
+    background: linear-gradient(135deg, rgba(24, 28, 41, 0.9), rgba(0, 242, 254, 0.1));
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.2), inset 0 0 10px rgba(0, 242, 254, 0.05);
+}
+
+.brand-icon {
+    font-size: 2.2rem;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+}
+
+.brand-card:hover .brand-icon,
+.brand-card.selected .brand-icon {
+    color: var(--accent-cyber);
+    filter: drop-shadow(0 0 8px var(--accent-cyber-glow));
+}
+
+.brand-card span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.selection-group {
+    margin: 25px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selection-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-select {
+    background: var(--bg-surface-solid);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    color: var(--text-main);
+    padding: 12px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-select:focus {
+    border-color: var(--accent-cyber);
+    box-shadow: 0 0 15px var(--accent-cyber-glow);
+}
+
+.brand-info-card {
+    background: rgba(0, 242, 254, 0.03);
+    border-left: 4px solid var(--accent-cyber);
+    border-radius: 4px var(--border-radius-md) var(--border-radius-md) 4px;
+    padding: 15px 20px;
+    margin: 20px 0;
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--accent-cyber);
+}
+
+.info-card-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.brand-info-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.panel-hero-sub {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 15px 0;
+    color: var(--text-main);
+}
+
+.panel-hero-sub h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ====================================================================
+   ROM VARIANT SELECTOR STYLING
+   ==================================================================== */
+.variant-selector-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.variant-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.variant-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-cyber);
+    background: rgba(24, 28, 41, 0.85);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3), 0 0 10px var(--accent-cyber-glow);
+}
+
+.variant-card.selected {
+    border-color: var(--accent-cyber);
+    background: linear-gradient(135deg, rgba(24, 28, 41, 0.95), rgba(0, 242, 254, 0.08));
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+.variant-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.variant-icon {
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+    width: 32px;
+    text-align: center;
+}
+
+.variant-card:hover .variant-icon,
+.variant-card.selected .variant-icon {
+    color: var(--accent-cyber);
+    filter: drop-shadow(0 0 5px var(--accent-cyber-glow));
+}
+
+.variant-meta strong {
+    font-size: 15px;
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.variant-meta p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin: 0;
+}
+.particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: #0F0F12;
+    pointer-events: none;
+}

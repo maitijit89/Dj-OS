@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- Subtle circular frosted frame for app icons -->
+    <solid android:color="@color/glass_surface" />
+    <stroke
+        android:width="0.5dp"
+        android:color="@color/glass_border_light" />
+    <size
+        android:width="@dimen/app_icon_size"
+        android:height="@dimen/app_icon_size" />
+</shape>

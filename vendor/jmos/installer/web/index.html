@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JM OS | Web Installer & Flashing Hub</title>
+    <title>JM OS | Web Installer &amp; Flashing Hub</title>
     <!-- Premium Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,7 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="space-bg">
-        <div class="stars"></div>
-        <div class="nebula-1"></div>
-        <div class="nebula-2"></div>
-    </div>
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
 
     <div class="app-container">
         <!-- Premium Header -->
@@ -173,18 +169,101 @@
                     <!-- STEP 3: FIRMWARE BUILD SELECT -->
                     <div class="step-panel" id="panel-3">
                         <div class="panel-hero">
-                            <i class="fa-solid fa-box-archive hero-icon"></i>
-                            <h2>Choose Firmware</h2>
-                            <p>Select the latest JM OS official distribution or upload a local ROM package.</p>
+                            <i class="fa-solid fa-mobile-screen-button hero-icon"></i>
+                            <h2>Select Brand &amp; Model</h2>
+                            <p>Select your phone manufacturer and model to load optimized build parameters and flash commands.</p>
                         </div>
                         
+                        <!-- Brand Selector Grid -->
+                        <div class="brand-grid">
+                            <div class="brand-card selected" data-brand="google">
+                                <i class="fa-brands fa-google brand-icon"></i>
+                                <span>Google Pixel</span>
+                            </div>
+                            <div class="brand-card" data-brand="xiaomi">
+                                <i class="fa-solid fa-mobile-screen brand-icon"></i>
+                                <span>Xiaomi / POCO</span>
+                            </div>
+                            <div class="brand-card" data-brand="oneplus">
+                                <i class="fa-solid fa-plus brand-icon"></i>
+                                <span>OnePlus</span>
+                            </div>
+                            <div class="brand-card" data-brand="samsung">
+                                <i class="fa-solid fa-mobile brand-icon"></i>
+                                <span>Samsung</span>
+                            </div>
+                            <div class="brand-card" data-brand="motorola">
+                                <i class="fa-solid fa-circle-nodes brand-icon"></i>
+                                <span>Motorola</span>
+                            </div>
+                            <div class="brand-card" data-brand="realme">
+                                <i class="fa-solid fa-microchip brand-icon"></i>
+                                <span>Realme</span>
+                            </div>
+                            <div class="brand-card" data-brand="asus">
+                                <i class="fa-solid fa-gamepad brand-icon"></i>
+                                <span>Asus ROG</span>
+                            </div>
+                            <div class="brand-card" data-brand="generic">
+                                <i class="fa-solid fa-gears brand-icon"></i>
+                                <span>Generic AOSP</span>
+                            </div>
+                        </div>
+
+                        <!-- Model Selection Dropdown -->
+                        <div class="selection-group">
+                            <label for="device-model-select">Target Model Profile</label>
+                            <select id="device-model-select" class="form-select">
+                                <!-- Options will be dynamically populated in app.js -->
+                            </select>
+                        </div>
+
+                        <!-- ROM Variant Selection (Standard vs Lite) -->
+                        <div class="selection-group">
+                            <label>ROM Build Variant</label>
+                            <div class="variant-selector-grid">
+                                <div class="variant-card selected" id="var-standard">
+                                    <div class="variant-meta">
+                                        <i class="fa-solid fa-crown variant-icon"></i>
+                                        <div>
+                                            <strong>Standard Edition (Android 15)</strong>
+                                            <p>Premium customizations, full HyperOS graphics, Centered Clock, Custom bootsounds.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="variant-card" id="var-lite">
+                                    <div class="variant-meta">
+                                        <i class="fa-solid fa-feather variant-icon"></i>
+                                        <div>
+                                            <strong>Lite / Go Edition (Android 15)</strong>
+                                            <p>Lightweight optimizations, low-memory footprint, disabled bootsounds, minimized rendering caches.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Brand Specific Information Card -->
+                        <div class="brand-info-card" id="brand-instructions-card">
+                            <div class="info-card-header">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <h3 id="brand-instructions-header">Google Pixel Guidelines</h3>
+                            </div>
+                            <p id="brand-instructions-text">Guidelines loading...</p>
+                        </div>
+
+                        <div class="panel-hero-sub">
+                            <i class="fa-solid fa-box-archive"></i>
+                            <h3>Select ROM Firmware</h3>
+                        </div>
+
                         <div class="firmware-options">
                             <div class="firmware-card selected" id="opt-official">
                                 <div class="badge">Recommended</div>
                                 <div class="firmware-meta">
-                                    <h3>JM OS v1.0.0 (Official Stable)</h3>
-                                    <p class="meta-tag">Device: JM-Vortex-One (generic)</p>
-                                    <p class="changelog-preview">Features: Custom bootsounds, Vortex kernel, advanced privacy, premium HSL themes.</p>
+                                    <h3 id="firmware-title">JM OS v1.0.0 (Official Stable)</h3>
+                                    <p class="meta-tag" id="firmware-device-tag">Device: Google Pixel 8 Pro (husky)</p>
+                                    <p class="changelog-preview" id="firmware-features-tag">Features: Custom bootsounds, Vortex kernel, advanced privacy, premium Cyber-Cyan themes.</p>
                                 </div>
                                 <i class="fa-solid fa-cloud-arrow-down download-icon"></i>
                             </div>
@@ -193,7 +272,7 @@
                                 <div class="firmware-meta">
                                     <h3>Local ZIP Image</h3>
                                     <p class="meta-tag">Select a build from your drive</p>
-                                    <p class="changelog-preview">Useful for developers flashing custom or experimental AOSP builds.</p>
+                                    <p class="changelog-preview" id="local-file-preview">Useful for developers flashing custom or experimental AOSP builds.</p>
                                 </div>
                                 <i class="fa-solid fa-folder-open download-icon"></i>
                                 <input type="file" id="local-file-input" style="display: none;" accept=".zip,.bin,.img">
@@ -205,7 +284,7 @@
                                 <i class="fa-solid fa-arrow-left"></i> Back
                             </button>
                             <button class="btn btn-primary" id="btn-firmware-confirm">
-                                Confirm Build <i class="fa-solid fa-circle-check"></i>
+                                Confirm Build &amp; Brand <i class="fa-solid fa-circle-check"></i>
                             </button>
                         </div>
                     </div>
@@ -282,8 +361,8 @@
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>JM OS v1.0.0 Stable (Official Build) • Custom AOSP Android-14</p>
-            <p>Designed for aesthetic excellence and audio perfection • <a href="https://jmos.dev" target="_blank">jmos.dev</a></p>
+            <p>JM OS v2.0.0 Stable (Official Build) • Custom AOSP Android-15</p>
+            <p>Designed for aesthetic excellence and lightweight performance • <a href="https://jmos.dev" target="_blank">jmos.dev</a></p>
         </footer>
     </div>
 

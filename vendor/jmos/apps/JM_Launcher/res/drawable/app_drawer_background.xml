@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Heavy frosted overlay for app drawer -->
+    <solid android:color="@color/drawer_overlay" />
+    <corners
+        android:topLeftRadius="@dimen/corner_radius_large"
+        android:topRightRadius="@dimen/corner_radius_large"
+        android:bottomLeftRadius="0dp"
+        android:bottomRightRadius="0dp" />
+</shape>

@@ -2,8 +2,8 @@ import os
 import zipfile
 
 def main():
-    bootanim_dir = r"e:\Dj-OS\vendor\jmos\prebuilt\common\media\bootanimation"
-    output_zip = r"e:\Dj-OS\vendor\jmos\prebuilt\common\media\bootanimation.zip"
+    bootanim_dir = r"e:\JM.-OS\vendor\jmos\prebuilt\common\media\bootanimation"
+    output_zip = r"e:\JM.-OS\vendor\jmos\prebuilt\common\media\bootanimation.zip"
     
     print(f"Zipping bootanimation from {bootanim_dir} to {output_zip}...")
     

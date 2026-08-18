@@ -22,7 +22,7 @@ AUDIO_FILES = [
 ]
 
 def main():
-    base_dir = r"e:\Dj-OS"
+    base_dir = r"e:\JM.-OS"
     binary_data = bytes.fromhex(TINY_OGG_HEX)
     
     print("Generating system audio placeholder files...")

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/launcher_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:fitsSystemWindows="false">
+
+    <!-- ======== HOME SCREEN CONTENT ======== -->
+    <LinearLayout
+        android:id="@+id/home_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:clipToPadding="false">
+
+        <!-- 1. Top Status Spacer (for system bar insets) -->
+        <View
+            android:id="@+id/status_bar_spacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp" />
+
+        <!-- 2. Clock + Date + Weather Widget -->
+        <LinearLayout
+            android:id="@+id/widget_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="40dp"
+            android:paddingBottom="8dp"
+            android:paddingHorizontal="@dimen/widget_padding">
+
+            <!-- Large Time Display -->
+            <TextView
+                android:id="@+id/clock_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="10:09"
+                android:textSize="@dimen/clock_text_size"
+                android:textColor="@color/text_primary"
+                android:fontFamily="sans-serif-thin"
+                android:includeFontPadding="false"
+                android:shadowColor="#80000000"
+                android:shadowRadius="12"
+                android:shadowDx="0"
+                android:shadowDy="4" />
+
+            <!-- Date Display -->
+            <TextView
+                android:id="@+id/date_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="TUESDAY, JULY 29"
+                android:textSize="@dimen/date_text_size"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.15"
+                android:shadowColor="#80000000"
+                android:shadowRadius="4" />
+
+            <!-- Weather Placeholder -->
+            <TextView
+                android:id="@+id/weather_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/weather_placeholder"
+                android:textSize="@dimen/weather_text_size"
+                android:textColor="@color/text_tertiary"
+                android:fontFamily="sans-serif"
+                android:shadowColor="#80000000"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <!-- 3. Home Search Bar -->
+        <FrameLayout
+            android:id="@+id/home_search_container"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/search_bar_height"
+            android:layout_marginHorizontal="@dimen/search_bar_margin_horizontal"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/search_bar_background"
+            android:elevation="4dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/search_hint_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="@dimen/search_bar_padding_horizontal"
+                android:text="@string/search_hint"
+                android:textSize="@dimen/search_bar_text_size"
+                android:textColor="@color/text_hint"
+                android:fontFamily="sans-serif"
+                android:drawablePadding="12dp" />
+        </FrameLayout>
+
+        <!-- 4. Widget Spacer / Future widget area -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- 5. Dock Area -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="8dp">
+
+            <!-- Drawer Handle Indicator -->
+            <View
+                android:id="@+id/drawer_handle"
+                android:layout_width="@dimen/drawer_handle_width"
+                android:layout_height="@dimen/drawer_handle_height"
+                android:layout_marginBottom="@dimen/drawer_handle_margin"
+                android:background="@drawable/drawer_handle"
+                android:contentDescription="@string/drawer_handle_description" />
+
+            <!-- Glassmorphic Dock -->
+            <LinearLayout
+                android:id="@+id/launcher_dock"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dock_height"
+                android:layout_marginHorizontal="@dimen/dock_margin_horizontal"
+                android:layout_marginBottom="@dimen/dock_margin_bottom"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:background="@drawable/dock_background"
+                android:elevation="@dimen/dock_elevation"
+                android:paddingHorizontal="12dp"
+                android:contentDescription="@string/dock_content_description">
+
+                <!-- Dock items populated programmatically -->
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 6. Nav Bar Spacer -->
+        <View
+            android:id="@+id/nav_bar_spacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp" />
+
+    </LinearLayout>
+
+    <!-- ======== APP DRAWER OVERLAY (initially hidden) ======== -->
+    <View
+        android:id="@+id/drawer_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/drawer_scrim"
+        android:visibility="gone"
+        android:alpha="0" />
+
+    <LinearLayout
+        android:id="@+id/app_drawer_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="48dp"
+        android:orientation="vertical"
+        android:background="@drawable/app_drawer_background"
+        android:visibility="gone"
+        android:elevation="24dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Drawer Handle -->
+        <View
+            android:layout_width="@dimen/drawer_handle_width"
+            android:layout_height="@dimen/drawer_handle_height"
+            android:layout_marginTop="@dimen/drawer_handle_margin"
+            android:layout_marginBottom="8dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/drawer_handle" />
+
+        <!-- Drawer Search Bar -->
+        <EditText
+            android:id="@+id/drawer_search_input"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/drawer_search_height"
+            android:layout_marginHorizontal="@dimen/drawer_search_margin"
+            android:layout_marginBottom="8dp"
+            android:paddingHorizontal="16dp"
+            android:background="@drawable/drawer_search_background"
+            android:hint="@string/drawer_search_hint"
+            android:textColorHint="@color/text_hint"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/search_bar_text_size"
+            android:fontFamily="sans-serif"
+            android:inputType="text"
+            android:imeOptions="actionSearch"
+            android:singleLine="true"
+            android:maxLines="1" />
+
+        <!-- App Grid -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/drawer_apps_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="@dimen/drawer_grid_padding"
+            android:paddingBottom="80dp"
+            android:clipToPadding="false"
+            android:scrollbars="none"
+            android:overScrollMode="never" />
+
+    </LinearLayout>
+
+</FrameLayout>

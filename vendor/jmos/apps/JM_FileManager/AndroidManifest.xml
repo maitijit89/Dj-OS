@@ -1,28 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.jmos.filemanager"
-    android:sharedUserId="android.uid.system">
-
-    <!-- System Storage Permissions -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-
+    package="com.jmos.jm_filemanager">
     <application
-        android:label="JM File Manager"
-        android:icon="@android:drawable/ic_menu_save"
-        android:theme="@android:style/Theme.DeviceDefault.Settings"
-        android:requestLegacyExternalStorage="true">
-        
-        <activity
-            android:name=".MainActivity"
-            android:label="JM File Manager"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        
+        android:label="JM_FileManager"
+        android:theme="@android:style/Theme.DeviceDefault">
     </application>
 </manifest>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Grid Icon -->
+    <dimen name="app_icon_size">52dp</dimen>
+    <dimen name="app_icon_padding">8dp</dimen>
+    <dimen name="app_item_padding">10dp</dimen>
+    <dimen name="app_label_size">11sp</dimen>
+    <dimen name="app_label_margin_top">6dp</dimen>
+
+    <!-- Dock -->
+    <dimen name="dock_height">72dp</dimen>
+    <dimen name="dock_margin_horizontal">24dp</dimen>
+    <dimen name="dock_margin_bottom">20dp</dimen>
+    <dimen name="dock_icon_size">48dp</dimen>
+    <dimen name="dock_corner_radius">32dp</dimen>
+    <dimen name="dock_elevation">16dp</dimen>
+
+    <!-- Search Bar -->
+    <dimen name="search_bar_height">48dp</dimen>
+    <dimen name="search_bar_margin_horizontal">32dp</dimen>
+    <dimen name="search_bar_corner_radius">24dp</dimen>
+    <dimen name="search_bar_padding_horizontal">20dp</dimen>
+    <dimen name="search_bar_text_size">14sp</dimen>
+
+    <!-- Clock Widget -->
+    <dimen name="clock_text_size">72sp</dimen>
+    <dimen name="date_text_size">13sp</dimen>
+    <dimen name="weather_text_size">13sp</dimen>
+    <dimen name="widget_margin_top">80dp</dimen>
+    <dimen name="widget_padding">16dp</dimen>
+
+    <!-- App Drawer -->
+    <dimen name="drawer_search_height">44dp</dimen>
+    <dimen name="drawer_search_margin">20dp</dimen>
+    <dimen name="drawer_grid_padding">16dp</dimen>
+    <dimen name="drawer_handle_width">40dp</dimen>
+    <dimen name="drawer_handle_height">4dp</dimen>
+    <dimen name="drawer_handle_margin">12dp</dimen>
+
+    <!-- General -->
+    <dimen name="corner_radius_small">12dp</dimen>
+    <dimen name="corner_radius_medium">20dp</dimen>
+    <dimen name="corner_radius_large">28dp</dimen>
+    <dimen name="grid_spacing">4dp</dimen>
+</resources>

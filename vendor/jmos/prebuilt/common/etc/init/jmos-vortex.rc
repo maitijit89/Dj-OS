@@ -1,44 +1,18 @@
-# JM OS - Vortex Performance Engine Initialization
-
-on boot
-    # --- CPU Optimizations ---
-    # Set default governor to schedutil for all cores
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu1/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu2/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu5/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor schedutil
-
-    # --- I/O Tuning ---
-    # Increase read-ahead for system partitions
-    write /sys/block/sda/queue/read_ahead_kb 2048
-    write /sys/block/sdb/queue/read_ahead_kb 2048
-    write /sys/block/dm-0/queue/read_ahead_kb 2048
-
-    # --- Memory Management ---
-    # Configure zRAM (LZ4)
-    # Note: size is handled by system property in common.mk
-    write /sys/block/zram0/comp_algorithm lz4
-
+# JM OS Vortex Performance Engine
+on post-fs-data
+    # Performance engine initialization
+    setprop sys.vortex.engine.active 1
+    
 on property:sys.boot_completed=1
-    # Final performance tweaks after boot (Vortex & HyperOS Engine)
-    write /proc/sys/kernel/sched_boost 1
-    write /proc/sys/vm/swappiness 60
-    write /proc/sys/vm/vfs_cache_pressure 100
+    # Disable aggressive I/O debugging
+    write /proc/sys/vm/laptop_mode 0
+    write /proc/sys/vm/swappiness 100
+    
+    # Start Vortex background optimizer
+    start jmos_vortex_daemon
 
-    # HyperOS Core Latency Control: Low-Latency Virtual Memory Cache Writes
-    write /proc/sys/vm/dirty_background_ratio 5
-    write /proc/sys/vm/dirty_ratio 10
-    write /proc/sys/vm/dirty_expire_centisecs 500
-    write /proc/sys/vm/dirty_writeback_centisecs 100
-
-    # CPU Schedutil Governor Tuning (Aggressive frequency scaling for fluid touch response)
-    # policy0 (Efficiency cluster)
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 1000
-    # policy4 (Performance cluster)
-    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us 1000
+service jmos_vortex_daemon /system/bin/vortex_optimizer
+    class core
+    user root
+    group root system
+    disabled

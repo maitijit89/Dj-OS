@@ -13,7 +13,7 @@ To create a modern Android experience that combines the stability of AOSP with c
 
 ## Getting Started
 1. **Setup Environment**: Install build dependencies in WSL.
-2. **Initialize Repo**: `repo init -u <manifest-url> -b android-14`
+2. **Initialize Repo**: `repo init -u <manifest-url> -b android-15`
 3. **Sync Source**: `repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags`
 4. **Build**: `source build/envsetup.sh && lunch <target> && mka bacon`
 
@@ -26,7 +26,7 @@ JM OS is designed to be easily flashed onto compatible target devices. We provid
 ### 1. JM OS Web Installer (Recommended)
 Flash your phone directly from your web browser without typing any commands!
 * **Requirements**: Chrome, Edge, or Opera (supporting WebUSB).
-* **Launch**: Open [vendor/jmos/installer/web/index.html](file:///e:/Dj-OS/vendor/jmos/installer/web/index.html) in your browser.
+* **Launch**: Open [vendor/jmos/installer/web/index.html](file:///e:/JM.-OS/vendor/jmos/installer/web/index.html) in your browser.
 * **Steps**:
   1. Boot your phone into Bootloader mode (`Volume Down` + `Power`).
   2. Connect your device via USB.
@@ -36,7 +36,7 @@ Flash your phone directly from your web browser without typing any commands!
 
 ### 2. Automated Desktop Flashing Scripts
 Traditional flashing using offline high-performance fastboot scripts:
-* **For Windows Users**: Double-click [flash-all.bat](file:///e:/Dj-OS/vendor/jmos/installer/flash-all.bat) inside Command Prompt.
-* **For macOS & Linux Users**: Open a terminal and run `bash flash-all.sh` under [flash-all.sh](file:///e:/Dj-OS/vendor/jmos/installer/flash-all.sh).
+* **For Windows Users**: Double-click [flash-all.bat](file:///e:/JM.-OS/vendor/jmos/installer/flash-all.bat) inside Command Prompt.
+* **For macOS & Linux Users**: Open a terminal and run `bash flash-all.sh` under [flash-all.sh](file:///e:/JM.-OS/vendor/jmos/installer/flash-all.sh).
 * **Benefits**: Strictly checks local configurations, ensures `fastboot` is in environment PATH, guides user through driver installations, and conducts userspace FastbootD flashing.
 
